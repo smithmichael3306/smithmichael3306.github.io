@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index,follow">
+<meta name="bingbot" content="index,follow">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<script type="text/javascript" src="https://io.1130.hk/888.js"></script>
+<title>兰花草影院在线播放_高清电影在线观看_海量片库随心看</title>
+<meta name="description" content="兰花草影院在线播放提供高清正版影视资源在线观看，涵盖院线电影、热播剧集、优质综艺与动漫作品。平台支持多端同步播放，流畅画质搭配智能推荐算法，为用户打造一站式观影体验。每日更新热门大片，即刻访问1905电影网官网，发现更多精彩电影内容！">
+<meta name="keywords" content="1905电影网,兰花草影院在线播放,高清影视在线观看,电影在线播放,1905电影网下载">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* ===== 全局CSS变量 ===== */
+:root{
+  --primary:#e94560;--primary-dark:#c0392b;--secondary:#1a1a2e;--accent:#0f3460;
+  --bg-dark:#16213e;--bg-light:#f6f7fb;--text-dark:#212529;--text-gray:#6c757d;
+  --white:#fff;--radius-sm:12px;--radius-md:24px;--radius-lg:70px;
+  --shadow-sm:0 2px 12px rgba(0,0,0,0.08);--shadow-md:0 8px 30px rgba(0,0,0,0.12);
+  --shadow-lg:0 16px 48px rgba(0,0,0,0.18);--transition:all 0.3s cubic-bezier(0.25,0.1,0.25,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;background:var(--bg-light);color:var(--text-dark);line-height:1.8;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+canvas#particles{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+/* ===== 固定导航栏 ===== */
+.fixed-nav{position:fixed;top:0;left:0;width:100%;height:64px;background:rgba(26,26,46,0.92);backdrop-filter:blur(12px);z-index:999;box-shadow:0 2px 20px rgba(0,0,0,0.18)}
+.nav-container{max-width:1200px;margin:0 auto;height:100%;display:flex;align-items:center;justify-content:space-between;padding:0 24px}
+.logo{display:flex;align-items:center;height:42px}
+.logo-icon{width:42px;height:42px;border-radius:8px;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-icon svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.logo-text{font-size:1.25rem;font-weight:700;color:var(--white);margin-left:12px;letter-spacing:1px}
+.nav-menu{display:flex;gap:32px;align-items:center}
+.nav-menu a{color:rgba(255,255,255,0.85);font-size:0.95rem;font-weight:500;padding:6px 0;position:relative;transition:var(--transition)}
+.nav-menu a:hover{color:var(--primary)}
+.nav-menu a::after{content:"";position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--primary);transition:var(--transition)}
+.nav-menu a:hover::after{width:100%}
+/* ===== 首屏Banner ===== */
+.banner{min-height:600px;height:65vh;background:linear-gradient(135deg,var(--secondary) 0%,var(--bg-dark) 60%,var(--accent) 100%);position:relative;display:flex;align-items:center;padding:80px 24px 40px;overflow:hidden}
+.banner::before,.banner::after{content:"";position:absolute;border-radius:50%;filter:blur(80px);opacity:0.5}
+.banner::before{width:500px;height:500px;background:radial-gradient(circle,rgba(233,69,96,0.5),transparent 70%);top:-150px;left:10%;animation:float 8s ease-in-out infinite}
+.banner::after{width:400px;height:400px;background:radial-gradient(circle,rgba(15,52,96,0.7),transparent 70%);bottom:-100px;right:15%;animation:float 6s ease-in-out infinite reverse}
+.banner-container{max-width:1200px;margin:0 auto;width:100%;display:flex;align-items:center;justify-content:space-between;gap:48px;position:relative;z-index:2}
+.banner-left{flex:1;max-width:560px}
+.banner-tag{display:inline-flex;align-items:center;background:rgba(255,255,255,0.15);backdrop-filter:blur(8px);padding:6px 16px;border-radius:24px;margin-bottom:20px;font-size:0.85rem;color:#fff;gap:6px;border:1px solid rgba(255,255,255,0.2)}
+.banner-tag i{color:var(--primary);font-size:0.75rem}
+.banner h1{font-size:2.8rem;font-weight:800;color:var(--white);line-height:1.3;margin-bottom:16px;letter-spacing:2px}
+.banner-desc{color:rgba(210,220,235,0.9);font-size:1rem;line-height:1.8;margin-bottom:24px}
+.banner-tags{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:32px}
+.banner-tags span{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.15);padding:4px 14px;border-radius:20px;font-size:0.85rem;color:#dce4ee;transition:var(--transition)}
+.banner-tags span:hover{background:rgba(255,255,255,0.2)}
+.banner-btns{display:flex;gap:16px}
+.btn-primary{background:var(--primary);color:#fff;padding:12px 32px;border-radius:32px;font-size:1rem;font-weight:600;transition:var(--transition);display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px);box-shadow:0 8px 24px rgba(233,69,96,0.4)}
+.btn-secondary{background:transparent;color:#fff;padding:12px 32px;border-radius:32px;font-size:1rem;font-weight:600;border:1px solid rgba(255,255,255,0.4);transition:var(--transition);display:inline-flex;align-items:center;gap:8px}
+.btn-secondary:hover{background:rgba(255,255,255,0.1);transform:translateY(-2px)}
+/* 显示器窗口 */
+.monitor-window{flex:0 0 480px;background:var(--secondary);border:1px solid rgba(255,255,255,0.12);border-radius:20px;box-shadow:0 24px 80px rgba(0,0,0,0.5);overflow:hidden;animation:float 5s ease-in-out infinite}
+.monitor-top-bar{background:rgba(255,255,255,0.05);padding:10px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(255,255,255,0.06)}
+.monitor-top-bar .dot{width:10px;height:10px;border-radius:50%}
+.dot.red{background:#ff5f56}.dot.yellow{background:#ffbd2e}.dot.green{background:#27c93f}
+.monitor-title{font-size:0.75rem;color:rgba(255,255,255,0.4);margin-left:12px}
+.monitor-body{display:flex;padding:20px;gap:20px;min-height:280px}
+.monitor-left{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;flex:1;min-width:0}
+.product-icon{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center}
+.product-icon i{font-size:1.6rem;color:#fff}
+.product-name{font-size:0.85rem;color:#fff;font-weight:600;white-space:nowrap}
+.monitor-center{flex:1.2;display:flex;align-items:center;justify-content:center}
+.ring-dashboard{width:150px;height:150px}
+.ring-bg{fill:none;stroke:rgba(255,255,255,0.1);stroke-width:8}
+.ring-progress{fill:none;stroke:var(--primary);stroke-width:8;stroke-linecap:round;stroke-dasharray:314;stroke-dashoffset:47;animation:ringDash 2s ease-in-out infinite alternate}
+.ring-number{font-size:1.4rem;fill:#fff;font-weight:700}
+.ring-label{font-size:0.75rem;fill:rgba(255,255,255,0.5)}
+.monitor-right{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;min-width:0}
+.param-item{display:flex;flex-direction:column;background:rgba(255,255,255,0.05);border-radius:10px;padding:8px 12px}
+.param-label{font-size:0.7rem;color:rgba(255,255,255,0.5)}
+.param-value{font-size:0.95rem;color:#fff;font-weight:600}
+/* ===== 核心优势 ===== */
+.section{padding:100px 24px;position:relative;z-index:1}
+.section-container{max-width:1200px;margin:0 auto}
+.section-header{text-align:center;margin-bottom:60px}
+.section-header h2{font-size:2.2rem;font-weight:800;color:var(--secondary);margin-bottom:12px;letter-spacing:2px}
+.section-header p{color:var(--text-gray);font-size:1rem}
+.section-header .line{width:60px;height:3px;background:var(--primary);border-radius:3px;margin:16px auto 0}
+#section-advantage{background:linear-gradient(135deg,var(--bg-light) 0%,#eef1f8 100%)}
+.advantage-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.advantage-card{background:rgba(255,255,255,0.7);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.8);border-radius:var(--radius-lg);padding:36px 28px;text-align:center;transition:var(--transition);position:relative;overflow:hidden;box-shadow:var(--shadow-sm)}
+.advantage-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg);border-color:rgba(233,69,96,0.3)}
+.advantage-icon{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:1.6rem;color:#fff;transition:var(--transition)}
+.advantage-card:hover .advantage-icon{transform:scale(1.1)}
+.advantage-card h3{font-size:1.15rem;font-weight:700;color:var(--text-dark);margin-bottom:12px}
+.advantage-card p{font-size:0.9rem;color:var(--text-gray);line-height:1.7}
+/* ===== 精选视频 ===== */
+#section-video{background:var(--bg-light)}
+.video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.video-card{background:rgba(255,255,255,0.8);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.8);border-radius:var(--radius-md);overflow:hidden;transition:var(--transition);box-shadow:var(--shadow-sm)}
+.video-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);border-color:rgba(233,69,96,0.2)}
+.video-thumbnail{position:relative;height:200px;background:linear-gradient(135deg,#1a1a2e,#0f3460);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.video-thumbnail .cat-tag{position:absolute;top:12px;left:12px;display:flex;align-items:center;gap:6px;background:rgba(0,0,0,0.5);padding:4px 12px;border-radius:16px;font-size:0.75rem;color:#fff}
+.play-btn{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:center;transition:var(--transition);backdrop-filter:blur(4px)}
+.play-btn i{font-size:1.4rem;color:#fff;margin-left:2px}
+.video-card:hover .play-btn{background:var(--primary);transform:scale(1.1)}
+.video-duration{position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,0.7);padding:2px 10px;border-radius:12px;font-size:0.75rem;color:#fff}
+.video-info{padding:20px}
+.video-title{font-size:1rem;font-weight:700;color:var(--text-dark);margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.video-desc{font-size:0.85rem;color:var(--text-gray);line-height:1.8;margin-bottom:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.video-meta{display:flex;gap:16px;font-size:0.8rem;color:var(--text-gray);margin-bottom:12px}
+.video-meta span{display:inline-flex;align-items:center;gap:4px}
+.video-meta i{color:var(--primary);font-size:0.85rem}
+.tag-video{display:inline-block;background:var(--primary);color:#fff;padding:2px 10px;border-radius:12px;font-size:0.75rem;margin:2px 4px 2px 0}
+.tag{display:inline-block;background:#eee;color:var(--text-gray);padding:2px 10px;border-radius:12px;font-size:0.75rem;margin:2px 4px 2px 0}
+/* ===== 相关资讯 ===== */
+#section-news{background:#f0f2f8}
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;grid-auto-rows:1fr}
+.news-card{background:rgba(255,255,255,0.85);border:1px solid rgba(255,255,255,0.9);border-radius:var(--radius-md);padding:28px;display:flex;flex-direction:column;transition:var(--transition);box-shadow:var(--shadow-sm);min-height:260px}
+.news-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);border-color:rgba(233,69,96,0.2)}
+.news-date{font-size:0.8rem;color:var(--primary);margin-bottom:12px}
+.news-title{font-size:1.1rem;font-weight:700;color:var(--text-dark);line-height:1.4;margin-bottom:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:3em}
+.news-card p{font-size:0.9rem;color:var(--text-gray);line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:1}
+.news-link{margin-top:20px;font-size:0.85rem;color:var(--text-gray);transition:var(--transition);font-weight:500}
+.news-link:hover{color:var(--primary)}
+.news-link i{font-size:0.75rem;margin-left:2px}
+/* ===== FAQ ===== */
+#section-faq{background:var(--bg-light)}
+.faq-list{max-width:800px;margin:0 auto}
+.faq-item{background:rgba(255,255,255,0.85);border:1px solid rgba(255,255,255,0.9);border-radius:var(--radius-md);margin-bottom:16px;transition:var(--transition);box-shadow:var(--shadow-sm);overflow:hidden}
+.faq-item:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.faq-item.active{border-color:rgba(233,69,96,0.2)}
+.faq-question{display:flex;align-items:center;gap:12px;padding:20px 24px;cursor:pointer;font-size:1rem;font-weight:700;color:var(--secondary);background:transparent;border:none;text-align:left;transition:var(--transition);width:100%}
+.faq-question i{color:var(--primary);font-size:1.1rem;flex-shrink:0}
+.faq-arrow{margin-left:auto;transition:var(--transition);color:var(--text-gray);font-size:0.85rem}
+.faq-item.active .faq-arrow{transform:rotate(180deg);color:var(--primary)}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height 0.4s ease,padding 0.3s ease;padding:0 24px}
+.faq-item.active .faq-answer{max-height:600px;padding:0 24px 20px}
+.faq-answer ul{padding-left:0}
+.faq-answer li{font-size:0.9rem;color:var(--text-gray);line-height:1.8;padding-left:16px;position:relative;margin-bottom:6px}
+.faq-answer li::before{content:"▸";position:absolute;left:0;color:var(--primary)}
+/* ===== 评论留言 ===== */
+#section-comment{background:#f0f2f8}
+.comment-wrap{display:flex;gap:32px;max-width:1200px;margin:0 auto}
+.comment-form-wrap{flex:0 0 380px;background:rgba(255,255,255,0.9);border-radius:var(--radius-md);padding:32px;box-shadow:var(--shadow-sm);align-self:flex-start;position:sticky;top:80px}
+.comment-form-wrap .form-title{font-size:1.1rem;font-weight:700;color:var(--secondary);margin-bottom:20px;text-align:center}
+.form-input{width:100%;background:var(--bg-light);border:1px solid #eee;border-radius:16px;padding:12px 16px;font-size:0.9rem;color:var(--text-dark);margin-bottom:16px;transition:var(--transition);font-family:inherit}
+.form-input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(233,69,96,0.1)}
+textarea.form-input{min-height:120px;resize:vertical}
+.submit-btn{background:var(--primary);color:#fff;border:none;padding:10px 24px;border-radius:24px;font-size:0.9rem;font-weight:600;cursor:pointer;transition:var(--transition);display:inline-flex;align-items:center;gap:8px}
+.submit-btn:hover{background:var(--primary-dark);transform:translateY(-2px);box-shadow:0 4px 16px rgba(233,69,96,0.3)}
+.comment-list-wrap{flex:1;background:rgba(255,255,255,0.9);border-radius:var(--radius-md);padding:28px;box-shadow:var(--shadow-sm)}
+.comment-scroll{height:600px;overflow-y:auto;padding-right:8px;display:flex;flex-direction:column;gap:16px}
+.comment-scroll::-webkit-scrollbar{width:6px}
+.comment-scroll::-webkit-scrollbar-thumb{background:#ddd;border-radius:3px}
+.comment-item{background:var(--bg-light);border-radius:var(--radius-sm);padding:16px;transition:var(--transition)}
+.comment-item:hover{box-shadow:var(--shadow-sm)}
+.comment-head{display:flex;align-items:center;margin-bottom:8px}
+.comment-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;font-size:0.8rem;color:#fff;flex-shrink:0}
+.comment-nick{font-size:0.9rem;font-weight:600;color:var(--text-dark);margin-left:10px}
+.comment-time{font-size:0.75rem;color:var(--text-gray);margin-left:auto}
+.comment-tag{display:inline-flex;align-items:center;gap:4px;background:rgba(233,69,96,0.1);color:var(--primary);padding:2px 8px;border-radius:10px;font-size:0.7rem;margin-bottom:6px}
+.comment-text{font-size:0.85rem;color:var(--text-gray);line-height:1.7;margin-bottom:10px}
+.comment-foot{display:flex;align-items:center;gap:16px}
+.comment-foot .reply-btn{font-size:0.8rem;color:var(--text-gray);background:none;border:none;cursor:pointer}
+.comment-foot .reply-btn:hover{color:var(--primary)}
+.comment-foot .like-btn,.comment-foot .comment-count{display:inline-flex;align-items:center;gap:4px;font-size:0.75rem;color:var(--text-gray);cursor:pointer}
+.comment-foot .like-btn i{color:var(--primary)}
+.comment-scroll-bottom{text-align:center;padding:12px 0;color:var(--text-gray);font-size:0.8rem}
+/* ===== 页脚 ===== */
+.site-footer{background:var(--secondary);color:rgba(255,255,255,0.7);text-align:center;padding:40px 24px;position:relative;z-index:1}
+.footer-container{max-width:1200px;margin:0 auto}
+.site-footer .copyright{font-size:0.85rem;margin-bottom:8px}
+.site-footer .disclaimer{font-size:0.75rem;color:rgba(255,255,255,0.4)}
+.site-footer a{color:var(--primary)}
+/* ===== 响应式 ===== */
+@media(max-width:1024px){
+  .banner-container{flex-direction:column;text-align:center}
+  .banner-left{max-width:100%}
+  .banner-tags,.banner-btns{justify-content:center}
+  .monitor-window{flex:0 0 auto;width:100%;max-width:480px}
+  .advantage-grid{grid-template-columns:repeat(2,1fr)}
+  .video-grid{grid-template-columns:repeat(2,1fr)}
+  .news-grid{grid-template-columns:repeat(2,1fr)}
+  .comment-wrap{flex-direction:column}
+  .comment-form-wrap{flex:auto;position:static}
+}
+@media(max-width:640px){
+  .section{padding:60px 16px}
+  .banner{height:auto;padding:80px 16px 40px}
+  .banner h1{font-size:2rem}
+  .nav-menu{gap:12px}
+  .nav-menu a{font-size:0.8rem}
+  .advantage-grid{grid-template-columns:1fr}
+  .video-grid{grid-template-columns:1fr}
+  .news-grid{grid-template-columns:1fr}
+  .monitor-body{flex-direction:column}
+  .comment-wrap{padding:0}
+  .comment-form-wrap,.comment-list-wrap{padding:20px}
+}
+/* ===== 动画 ===== */
+@keyframes fadeIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-20px) rotate(2deg)}}
+@keyframes ringDash{from{stroke-dashoffset:47}to{stroke-dashoffset:0}}
+.section{animation:fadeIn 0.8s ease-out both}
+.section:nth-child(2){animation-delay:0.1s}
+.section:nth-child(3){animation-delay:0.2s}
+.section:nth-child(4){animation-delay:0.3s}
+.section:nth-child(5){animation-delay:0.4s}
+.section:nth-child(6){animation-delay:0.5s}
+</style>
+</head>
+<body>
+<canvas id="particles"></canvas>
+<!-- ===== 固定导航栏 ===== -->
+<nav class="fixed-nav">
+  <div class="nav-container">
+    <div class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="26" height="26" rx="6"/>
+          <polygon points="13,10 22,16 13,22" fill="currentColor" stroke="none"/>
+        </svg>
+      </div>
+      <span class="logo-text">1905电影网</span>
+    </div>
+    <ul class="nav-menu">
+      <li><a href="#home">首页</a></li>
+      <li><a href="#section-advantage">核心优势</a></li>
+      <li><a href="#section-video">精选视频</a></li>
+      <li><a href="#section-news">相关资讯</a></li>
+      <li><a href="#section-faq">常见问题</a></li>
+      <li><a href="#section-comment">评论留言</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- ===== 首屏Banner ===== -->
+<header class="banner" id="home">
+  <div class="banner-container">
+    <div class="banner-left">
+      <div class="banner-tag"><span>✨ 焕新升级</span><i class="fas fa-arrow-right"></i></div>
+      <h1>兰花草影院在线播放<br>高清影视在线观看</h1>
+      <p class="banner-desc">聚合海量正版影视资源，畅享院线大片、热播剧集与经典佳作。智能推荐引擎为你精准推送，让每一次点击都通往精彩。</p>
+      <div class="banner-tags">
+        <span>高清画质</span><span>极速加载</span><span>多端同步</span><span>免广告</span>
+      </div>
+      <div class="banner-btns">
+        <a href="#" class="btn-primary"><i class="fas fa-play"></i> 立即观看</a>
+        <a href="#" class="btn-secondary"><i class="fas fa-download"></i> 下载客户端</a>
+      </div>
+    </div>
+    <div class="monitor-window">
+      <div class="monitor-top-bar">
+        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+        <span class="monitor-title">1905电影网 · 播放器</span>
+      </div>
+      <div class="monitor-body">
+        <div class="monitor-left">
+          <div class="product-icon"><i class="fas fa-film"></i></div>
+          <span class="product-name">1905电影网</span>
+        </div>
+        <div class="monitor-center">
+          <svg class="ring-dashboard" viewBox="0 0 120 120">
+            <circle class="ring-bg" cx="60" cy="60" r="50"/>
+            <circle class="ring-progress" cx="60" cy="60" r="50" pathLength="100"/>
+            <text x="60" y="55" text-anchor="middle" class="ring-number">85%</text>
+            <text x="60" y="75" text-anchor="middle" class="ring-label">画质</text>
+          </svg>
+        </div>
+        <div class="monitor-right">
+          <div class="param-item"><span class="param-label">分辨率</span><span class="param-value">1080P</span></div>
+          <div class="param-item"><span class="param-label">帧率</span><span class="param-value">60fps</span></div>
+          <div class="param-item"><span class="param-label">音效</span><span class="param-value">5.1环绕</span></div>
+          <div class="param-item"><span class="param-label">播放进度</span><span class="param-value">42:35</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- ===== 核心优势 ===== -->
+<section class="section" id="section-advantage">
+  <div class="section-container">
+    <div class="section-header">
+      <h2>为什么选择1905电影网？</h2>
+      <p>我们致力于为用户提供最优质的在线观影服务</p>
+      <div class="line"></div>
+    </div>
+    <div class="advantage-grid">
+      <div class="advantage-card">
+        <div class="advantage-icon"><i class="fas fa-database"></i></div>
+        <h3>海量高清片库</h3>
+        <p>超过10万部正版电影、剧集、综艺资源持续更新，覆盖全类型全年代，满足你的各种观影需求。</p>
+      </div>
+      <div class="advantage-card">
+        <div class="advantage-icon"><i class="fas fa-bolt"></i></div>
+        <h3>极速播放引擎</h3>
+        <p>自研播放内核秒速启动，自适应网络波动，智能调度带宽，确保流畅不卡顿的观影体验。</p>
+      </div>
+      <div class="advantage-card">
+        <div class="advantage-icon"><i class="fas fa-sync-alt"></i></div>
+        <h3>多端同步观看</h3>
+        <p>手机、平板、电脑多设备无缝切换，观影进度实时同步，随时随地接着看。</p>
+      </div>
+      <div class="advantage-card">
+        <div class="advantage-icon"><i class="fas fa-brain"></i></div>
+        <h3>智能推荐算法</h3>
+        <p>基于深度学习的个性化推荐引擎，越看越懂你，帮你发现更多合口味的好电影。</p>
+      </div>
+      <div class="advantage-card">
+        <div class="advantage-icon"><i class="fas fa-rocket"></i></div>
+        <h3>即点即看无缓冲</h3>
+        <p>P2P+CDN混合加速技术大幅提升加载速度，高码率画质依旧流畅顺滑。</p>
+      </div>
+      <div class="advantage-card">
+        <div class="advantage-icon"><i class="fas fa-crown"></i></div>
+        <h3>专属观影空间</h3>
+        <p>自定义播放倍数、弹幕开关、夜间模式，打造属于你自己的私人影院。</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ===== 精选视频 ===== -->
+<section class="section" id="section-video">
+  <div class="section-container">
+    <div class="section-header">
+      <h2>精选影视 <span style="color:var(--primary)">内容</span></h2>
+      <p>为你挑选近期值得一看的口碑佳作</p>
+    </div>
+    <div class="video-grid">
+      <!-- 视频1 -->
+      <div class="video-card">
+        <div class="video-thumbnail" style="background:linear-gradient(135deg,#16213e,#e94560)">
+          <span class="cat-tag"><i class="fas fa-film"></i> 历史</span>
+          <span class="play-btn"><i class="fas fa-play"></i></span>
+          <span class="video-duration">02:05:36</span>
+        </div>
+        <div class="video-info">
+          <h3 class="video-title">《1921》建党伟业震撼首映</h3>
+          <p class="video-desc">再现中国共产党成立的历史瞬间，百位明星倾情演绎热血年代。</p>
+          <div class="video-meta">
+            <span><i class="fas fa-eye"></i> 1284万</span>
+            <span><i class="fas fa-thumbs-up"></i> 36.2万</span>
+          </div>
+          <span class="tag-video">热播</span><span class="tag">剧情</span><span class="tag">历史</span>
+        </div>
+      </div>
+      <!-- 视频2 -->
+      <div class="video-card">
+        <div class="video-thumbnail" style="background:linear-gradient(135deg,#0f3460,#533483)">
+          <span class="cat-tag"><i class="fas fa-rocket"></i> 科幻</span>
+          <span class="play-btn"><i class="fas fa-play"></i></span>
+          <span class="video-duration">02:53:00</span>
+        </div>
+        <div class="video-info">
+          <h3 class="video-title">《流浪地球2》中国科幻新里程碑</h3>
+          <p class="video-desc">刘慈欣监制，视觉与情感的震撼交织，探索地球流浪背后的文明选择。</p>
+          <div class="video-meta">
+            <span><i class="fas fa-eye"></i> 3567万</span>
+            <span><i class="fas fa-thumbs-up"></i> 88.4万</span>
+          </div>
+          <span class="tag-video">高口碑</span><span class="tag">科幻</span><span class="tag">冒险</span>
+        </div>
+      </div>
+      <!-- 视频3 -->
+      <div class="video-card">
+        <div class="video-thumbnail" style="background:linear-gradient(135deg,#1a1a2e,#c0392b)">
+          <span class="cat-tag"><i class="fas fa-shield-alt"></i> 战争</span>
+          <span class="play-btn"><i class="fas fa-play"></i></span>
+          <span class="video-duration">02:56:00</span>
+        </div>
+        <div class="video-info">
+          <h3 class="video-title">《长津湖》战争史诗催泪上映</h3>
+          <p class="video-desc">伍家兄弟的真实成长，刻骨铭心的冰雪战场，致敬最可爱的人。</p>
+          <div class="video-meta">
+            <span><i class="fas fa-eye"></i> 4521万</span>
+            <span><i class="fas fa-thumbs-up"></i> 102.6万</span>
+          </div>
+          <span class="tag-video">爆款</span><span class="tag">战争</span><span class="tag">历史</span>
+        </div>
+      </div>
+      <!-- 视频4 -->
+      <div class="video-card">
+        <div class="video-thumbnail" style="background:linear-gradient(135deg,#e94560,#f39c12)">
+          <span class="cat-tag"><i class="fas fa-heart"></i> 励志</span>
+          <span class="play-btn"><i class="fas fa-play"></i></span>
+          <span class="video-duration">02:09:00</span>
+        </div>
+        <div class="video-info">
+          <h3 class="video-title">《热辣滚烫》贾玲瘦身励志大片</h3>
+          <p class="video-desc">一场拳击赛重启人生，贾玲用一年的时间完成从内到外的蜕变。</p>
+          <div class="video-meta">
+            <span><i class="fas fa-eye"></i> 2893万</span>
+            <span><i class="fas fa-thumbs-up"></i> 75.1万</span>
+          </div>
+          <span class="tag-video">热门</span><span class="tag">励志</span><span class="tag">喜剧</span>
+        </div>
+      </div>
+      <!-- 视频5 -->
+      <div class="video-card">
+        <div class="video-thumbnail" style="background:linear-gradient(135deg,#2c3e50,#8e44ad)">
+          <span class="cat-tag"><i class="fas fa-gun"></i> 动作</span>
+          <span class="play-btn"><i class="fas fa-play"></i></span>
+          <span class="video-duration">01:35:00</span>
+        </div>
+        <div class="video-info">
+          <h3 class="video-title">《英雄本色》周润发经典高清修复版</h3>
+          <p class="video-desc">小马哥风衣墨镜重现江湖，吴宇森暴力美学巅峰之作。</p>
+          <div class="video-meta">
+            <span><i class="fas fa-eye"></i> 1980万</span>
+            <span><i class="fas fa-thumbs-up"></i> 50.3万</span>
+          </div>
+          <span class="tag">经典</span><span class="tag">动作</span><span class="tag">犯罪</span>
+        </div>
+      </div>
+      <!-- 视频6 -->
+      <div class="video-card">
+        <div class="video-thumbnail" style="background:linear-gradient(135deg,#0f3460,#e94560)">
+          <span class="cat-tag"><i class="fas fa-flag"></i> 献礼</span>
+          <span class="play-btn"><i class="fas fa-play"></i></span>
+          <span class="video-duration">02:35:00</span>
+        </div>
+        <div class="video-info">
+          <h3 class="video-title">《我和我的祖国》七位导演献礼之作</h3>
+          <p class="video-desc">七个历史瞬间，七段感人故事，定格新中国发展的高光时刻。</p>
+          <div class="video-meta">
+            <span><i class="fas fa-eye"></i> 3210万</span>
+            <span><i class="fas fa-thumbs-up"></i> 92.7万</span>
+          </div>
+          <span class="tag-video">高分</span><span class="tag">剧情</span><span class="tag">历史</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ===== 相关资讯 ===== -->
+<section class="section" id="section-news">
+  <div class="section-container">
+    <div class="section-header">
+      <h2>相关资讯</h2>
+      <p>关注影视行业动态，洞察银幕幕后故事</p>
+      <div class="line"></div>
+    </div>
+    <div class="news-grid">
+      <!-- 资讯1 -->
+      <div class="news-card">
+        <div class="news-date"><i class="far fa-calendar-alt"></i> 2026-01-18</div>
+        <h3 class="news-title">2026年春节档电影票房突破80亿创新高</h3>
+        <p>多部国产佳片集中上映，观众观影热情持续高涨，带动行业全面复苏。</p>
+        <a href="#" class="news-link">查看详情 →</a>
+      </div>
+      <!-- 资讯2 -->
+      <div class="news-card">
+        <div class="news-date"><i class="far fa-calendar-alt"></i> 2026-01-08</div>
+        <h3 class="news-title">国产科幻电影持续崛起，多部新作备受期待</h3>
+        <p>《流浪地球》系列之后，多部科幻题材项目官宣立项，类型化探索更进一步。</p>
+        <a href="#" class="news-link">查看详情 →</a>
+      </div>
+      <!-- 资讯3 -->
+      <div class="news-card">
+        <div class="news-date"><i class="far fa-calendar-alt"></i> 2025-12-28</div>
+        <h3 class="news-title">经典老片4K修复版重映引发观影热潮</h3>
+        <p>《英雄本色》《霸王别姬》等经典作品以全新画质回归大银幕，情怀与艺术双赢。</p>
+        <a href="#" class="news-link">查看详情 →</a>
+      </div>
+      <!-- 资讯4 -->
+      <div class="news-card">
+        <div class="news-date"><i class="far fa-calendar-alt"></i> 2025-12-15</div>
+        <h3 class="news-title">青年导演新锐力量成华语影坛生力军</h3>
+        <p>一批风格鲜明的新人导演凭借独特视角和题材创新，获得观众与市场双重认可。</p>
+        <a href="#" class="news-link">查看详情 →</a>
+      </div>
+      <!-- 资讯5 -->
+      <div class="news-card">
+        <div class="news-date"><i class="far fa-calendar-alt"></i> 2025-12-02</div>
+        <h3 class="news-title">流媒体平台与传统院线共赢合作新模式</h3>
+        <p>线上首发与影院窗口期灵活调整，电影发行方式正在经历深层变革。</p>
+        <a href="#" class="news-link">查看详情 →</a>
+      </div>
+      <!-- 资讯6 -->
+      <div class="news-card">
+        <div class="news-date"><i class="far fa-calendar-alt"></i> 2025-11-20</div>
+        <h3 class="news-title">电影技术革新：LED影厅沉浸式观影体验</h3>
+        <p>LED电影屏、高帧率、杜比全景声等技术全面升级，重构影院视听体验。</p>
+        <a href="#" class="news-link">查看详情 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ===== 常见问题FAQ ===== -->
+<section class="section" id="section-faq">
+  <div class="section-container">
+    <div class="section-header">
+      <h2>常见问题解答</h2>
+      <p>你想知道的电影冷知识都在这里</p>
+    </div>
+    <div class="faq-list">
+      <!-- FAQ 1 -->
+      <div class="faq-item active">
+        <h3 class="faq-question">
+          <i class="fas fa-circle-question"></i>
+          《1921》中李达与王会悟的夫妻情谊有哪些真实细节？
+          <span class="faq-arrow"><i class="fas fa-chevron-down"></i></span>
+        </h3>
+        <div class="faq-answer">
+          <ul>
+            <li>李达与王会悟1921年在上海结婚，夫妻二人共同参与中共一大筹备工作。</li>
+            <li>王会悟在会议期间负责望风放哨，她曾在嘉兴南湖租船为会议提供隐蔽场地。</li>
+            <li>电影中李达与王会悟在天台对话的场景，展现了两人对革命事业的共同信念。</li>
+            <li>王会悟比李达小13岁，但她机智勇敢，在关键时刻多次化解危机。</li>
+            <li>影片中两人互相扶持的细节源自真实历史记录，包括王会悟为李达送饭的细节。</li>
+          </ul>
+        </div>
+      </div>
+      <!-- FAQ 2 -->
+      <div class="faq-item">
+        <h3 class="faq-question">
+          <i class="fas fa-circle-question"></i>
+          《英雄本色》中周润发真的穿了自己的衣服吗？
+          <span class="faq-arrow"><i class="fas fa-chevron-down"></i></span>
+        </h3>
+        <div class="faq-answer">
+          <ul>
+            <li>周润发在片中穿的墨镜和风衣并非剧组定制，部分服装来自他自己的私服。</li>
+            <li>墨镜是他在加拿大拍戏时买的，风衣则是在香港街头店铺挑选的。</li>
+            <li>吴宇森导演允许周润发自由搭配造型，成就了小马哥的经典形象。</li>
+            <li>片中周润发用钞票点烟的场面是即兴发挥，并非剧本原有设计。</li>
+            <li>这个角色让周润发获得金像奖影帝，也确立了他"英雄本色"的银幕形象。</li>
+          </ul>
+        </div>
+      </div>
+      <!-- FAQ 3 -->
+      <div class="faq-item">
+        <h3 class="faq-question">
+          <i class="fas fa-circle-question"></i>
+          《长津湖》中伍万里的人物成长轨迹是怎样的？
+          <span class="faq-arrow"><i class="fas fa-chevron-down"></i></span>
+        </h3>
+        <div class="faq-answer">
+          <ul>
+            <li>伍万里最初是叛逆的乡村少年，瞒着父母加入志愿军。</li>
+            <li>在火车上他经历兄长伍千里的严格管教，从散漫到逐渐适应军旅生活。</li>
+            <li>战斗中他亲眼目睹战友牺牲，从恐惧到勇敢，完成第一次心理蜕变。</li>
+            <li>在长津湖战役中，他学会团队协作，最终成长为一名真正的战士。</li>
+            <li>影片结尾伍万里回到家乡，与开头形成首尾呼应，象征一代人的青春成长。</li>
+          </ul>
+        </div>
+      </div>
+      <!-- FAQ 4 -->
+      <div class="faq-item">
+        <h3 class="faq-question">
+          <i class="fas fa-circle-question"></i>
+          《疯狂的石头》中那块翡翠是道具还是真品？
+          <span class="faq-arrow"><i class="fas fa-chevron-down"></i></span>
+        </h3>
+        <div class="faq-answer">
+          <ul>
+            <li>片中那块"翡翠"实为剧组定制的玻璃仿制品，成本仅几百元。</li>
+            <li>电影美术组为拍摄效果精心设计了翡翠的质感和光泽。</li>
+            <li>影片中的翡翠实际上有三块复制品，用于不同场景拍摄。</li>
+            <li>导演宁浩特意选用颜色接近真实翡翠的材质，增强故事情节可信度。</li>
+            <li>这块"假翡翠"在电影上映后成为热门话题，还随剧组道具拍卖被收藏。</li>
+          </ul>
+        </div>
+      </div>
+      <!-- FAQ 5 -->
+      <div class="faq-item">
+        <h3 class="faq-question">
+          <i class="fas fa-circle-question"></i>
+          《流浪地球2》中图恒宇的数字生命卡有什么特殊含义？
+          <span class="faq-arrow"><i class="fas fa-chevron-down"></i></span>
+        </h3>
+        <div class="faq-answer">
+          <ul>
+            <li>数字生命卡是电影中数字生命计划的核心载体，储存人类意识副本。</li>
+            <li>图恒宇将女儿图丫丫的意识上传到数字生命卡，实现"数字永生"。</li>
+            <li>影片中数字生命卡的设计参考了现代存储设备的外观，又加入未来感细节。</li>
+            <li>这套设定引发了观众对人工智能和意识上传的伦理讨论。</li>
+            <li>导演郭帆表示，数字生命卡是探索"人类何以为人"主题的重要道具。</li>
+          </ul>
+        </div>
+      </div>
+      <!-- FAQ 6 -->
+      <div class="faq-item">
+        <h3 class="faq-question">
+          <i class="fas fa-circle-question"></i>
+          《热辣滚烫》中贾玲为角色减重了多少斤？
+          <span class="faq-arrow"><i class="fas fa-chevron-down"></i></span>
+        </h3>
+        <div class="faq-answer">
+          <ul>
+            <li>贾玲为拍摄《热辣滚烫》减重约100斤，耗时近一年。</li>
+            <li>电影采用顺序拍摄，先拍肥胖状态，再拍瘦身后的拳击手形象。</li>
+            <li>贾玲在减重过程中有专业营养师和健身教练团队全程指导。</li>
+            <li>为了不泄露造型变化，她近一年未公开露面。</li>
+            <li>最终片尾她以惊艳的拳击手形象亮相，成为影片最大看点之一。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ===== 评论留言 ===== -->
+<section class="section" id="section-comment">
+  <div class="section-container">
+    <div class="section-header">
+      <h2>用户留言</h2>
+      <p>听听大家怎么说</p>
+      <div class="line"></div>
+    </div>
+    <div class="comment-wrap">
+      <!-- 左侧表单 -->
+      <div class="comment-form-wrap">
+        <div class="form-title"><i class="fas fa-pen-alt"></i> 发布留言</div>
+        <input type="text" class="form-input" placeholder="你的昵称" maxlength="12">
+        <textarea class="form-input" placeholder="写下你对本站剧集、功能的看法与建议..."></textarea>
+        <button class="submit-btn"><i class="fas fa-arrow-up"></i> 发布留言</button>
+      </div>
+      <!-- 右侧评论列表 -->
+      <div class="comment-list-wrap">
+        <div class="comment-scroll" id="commentScroll"></div>
+        <div class="comment-scroll-bottom">
+          <i class="fas fa-chevron-down"></i> 向下滑动查看更多留言
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ===== 页脚 ===== -->
+<footer class="site-footer">
+  <div class="footer-container">
+    <p class="copyright">© 2026 兰花草影院在线播放 版权所有 备案号：京ICP备20260710号</p>
+    <p class="disclaimer">免责声明：本站所有影视资源仅供学习交流，请于下载后24小时内删除，严禁用于商业用途。如有版权问题，请联系本站处理。</p>
+  </div>
+</footer>
+<!-- ===== 结构化数据 SEO ===== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "@id": "#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "《1921》中李达与王会悟的夫妻情谊有哪些真实细节？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "李达与王会悟1921年在上海结婚，夫妻二人共同参与中共一大筹备工作。王会悟在会议期间负责望风放哨，她曾在嘉兴南湖租船为会议提供隐蔽场地。电影中李达与王会悟在天台对话的场景展现了两人对革命事业的共同信念。王会悟比李达小13岁，但她机智勇敢在关键时刻多次化解危机。影片中两人互相扶持的细节源自真实历史记录。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "《英雄本色》中周润发真的穿了自己的衣服吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "周润发在片中穿的墨镜和风衣部分来自他自己的私服。墨镜是他在加拿大拍戏时买的，风衣则是在香港街头店铺挑选的。吴宇森导演允许周润发自由搭配造型，成就了小马哥的经典形象。片中周润发用钞票点烟的场面是即兴发挥。这个角色让周润发获得金像奖影帝。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "《长津湖》中伍万里的人物成长轨迹是怎样的？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "伍万里最初是叛逆的乡村少年，瞒着父母加入志愿军。在火车上他经历兄长伍千里的严格管教，从散漫到逐渐适应军旅生活。战斗中他亲眼目睹战友牺牲，从恐惧到勇敢完成第一次心理蜕变。在长津湖战役中他学会团队协作，最终成长为一名真正的战士。影片结尾伍万里回到家乡，象征一代人的青春成长。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "《疯狂的石头》中那块翡翠是道具还是真品？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "片中那块翡翠实为剧组定制的玻璃仿制品，成本仅几百元。电影美术组为拍摄效果精心设计了翡翠的质感和光泽。影片中的翡翠实际上有三块复制品用于不同场景拍摄。导演宁浩特意选用颜色接近真实翡翠的材质增强故事情节可信度。这块假翡翠在电影上映后成为热门话题，还随剧组道具拍卖被收藏。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "《流浪地球2》中图恒宇的数字生命卡有什么特殊含义？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "数字生命卡是电影中数字生命计划的核心载体，储存人类意识副本。图恒宇将女儿图丫丫的意识上传到数字生命卡实现数字永生。影片中数字生命卡的设计参考了现代存储设备的外观又加入未来感细节。这套设定引发了观众对人工智能和意识上传的伦理讨论。导演郭帆表示数字生命卡是探索人类何以为人主题的重要道具。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "《热辣滚烫》中贾玲为角色减重了多少斤？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "贾玲为拍摄《热辣滚烫》减重约100斤，耗时近一年。电影采用顺序拍摄，先拍肥胖状态再拍瘦身后的拳击手形象。贾玲在减重过程中有专业营养师和健身教练团队全程指导。为了不泄露造型变化她近一年未公开露面。最终片尾她以惊艳的拳击手形象亮相成为影片最大看点之一。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "#video",
+      "name": "《1921》建党伟业震撼首映 精彩预告片",
+      "description": "再现中国共产党成立的历史瞬间，百位明星倾情演绎热血年代。兰花草影院在线播放在线观看。",
+      "thumbnailUrl": "https://example.com/1921-thumb.jpg",
+      "uploadDate": "2025-12-20T10:30:00+08:00",
+      "duration": "PT2H5M36S",
+      "publisher": {
+        "@type": "Organization",
+        "name": "1905电影网"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "#article",
+      "headline": "2026年春节档电影票房突破80亿创新高",
+      "author": {
+        "@type": "Organization",
+        "name": "1905电影网编辑部"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "1905电影网"
+      },
+      "datePublished": "2026-01-18T09:00:00+08:00",
+      "description": "多部国产佳片集中上映，观众观影热情持续高涨，带动行业全面复苏。",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.1905.com/news/20260118"
+      }
+    }
+  ]
+}
+</script>
+<!-- ===== 自定义脚本 ===== -->
+<script>
+// 粒子背景动画
+(function(){
+  const canvas=document.getElementById('particles');
+  const ctx=canvas.getContext('2d');
+  let w,h,particles=[];
+  const colors=['rgba(233,69,96,','rgba(255,255,255,','rgba(15,52,96,'];
+  function init(){
+    w=canvas.width=window.innerWidth;
+    h=canvas.height=window.innerHeight;
+    particles=[];
+    const count=Math.min(60,Math.floor(w*h/25000));
+    for(let i=0;i<count;i++){
+      particles.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.8+0.5,vx:(Math.random()-0.5)*0.4,vy:(Math.random()-0.5)*0.4,c:colors[i%3]});
+    }
+  }
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    particles.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>w)p.vx*=-1;
+      if(p.y<0||p.y>h)p.vy*=-1;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=p.c+'0.5)';
+      ctx.fill();
+    });
+    // 连线
+    for(let i=0;i<particles.length;i++){
+      for(let j=i+1;j<particles.length;j++){
+        const dx=particles[i].x-particles[j].x;
+        const dy=particles[i].y-particles[j].y;
+        const dist=Math.hypot(dx,dy);
+        if(dist<120){
+          ctx.strokeStyle='rgba(233,69,96,'+(0.12*(1-dist/120))+')';
+          ctx.lineWidth=0.6;
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x,particles[i].y);
+          ctx.lineTo(particles[j].x,particles[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  init();
+  window.addEventListener('resize',init);
+  draw();
+})();
+// FAQ手风琴
+(function(){
+  const items=document.querySelectorAll('.faq-item');
+  items.forEach(item=>{
+    const q=item.querySelector('.faq-question');
+    q.addEventListener('click',function(){
+      const isActive=item.classList.contains('active');
+      items.forEach(i=>i.classList.remove('active'));
+      if(!isActive)item.classList.add('active');
+    });
+  });
+})();
+// 评论列表生成
+(function(){
+  const scroll=document.getElementById('commentScroll');
+  if(!scroll)return;
+  const nicknames=['追剧少年','银河摸鱼人','电影老伙计','深夜放映员','光影收藏家','爆米花侠','胶片温度','银幕之旅','星夜追影','观影小透明','南巷清风','北城以北','海盐焦糖','柠檬树下','片场幽灵','老片迷','新晋影迷','电影疯人院','云端看客','多屏操作员','时光旅人','虚拟观众','影坛路人甲','剧情翻译官','帧帧入眼','视觉动物','故事捕手','银幕之外','角色代入','影离子','迷影时光','影视杂谈家','国产片守护者','冷门佳作挖掘机','高能预警组','弹幕护体','催更大队','影评菌','玩梗高手','理性讨论君','安利狂魔','吐槽大会代表','彩虹屁选手','数据帝','硬核影迷','幕后观察员','拍摄现场记录','电影美学家','收藏夹吃灰','追剧不熬夜'];
+  const tags=['热议','理性','热门','观点','精彩','讨论','催更','好评'];
+  const comments=[
+    '真的被《1921》里的细节打动了，李达在天台流泪那段太有层次感了！',
+    '1905电影网的高清片源真的顶，老电影修复版画质居然这么好。',
+    '催更《流浪地球3》！官方什么时候放预告片啊等不及了！',
+    '昨晚用手机看到一半，回家打开电脑自动接着播，这个同步功能太舒服了。',
+    '《长津湖》的战斗场面看哭了，现在和平年代来之不易。',
+    '画质调到1080P之后完全没有卡顿，播放器优化做得确实不错。',
+    '希望多上一些4K修复的港片，周润发那些经典作品百看不厌。',
+    '首页推荐算法可以啊，最近推的几部冷门片都挺合我胃口。',
+    '无障碍服务做得不错，字幕切换很灵活，点赞！',
+    '《热辣滚烫》最后拳击赛那段配乐太燃了，贾玲真的拼了。',
+    '弹幕功能能不能加个记忆上次位置，每次重开都跑到第一条。',
+    '期待《流浪地球2》的导演剪辑版，想在蓝光里多看些细节。',
+    '会员价格还算合理，重点是没广告干扰观影体验，好评！',
+    '资讯区说《英雄本色》要出4K修复版了，是真的吗？等了好几年了。',
+    '建议增加"想看"功能，把感兴趣的电影标记一下，上线了推提醒。',
+    '片库更新速度很快，院线刚下映的大片过几天就能看到了。',
+    '《1921》的群像戏处理得很好，没有流于表面，好看。',
+    '下载客户端后竟然还有离线缓存功能，通勤路上看视频太方便了。',
+    '找了很久的《疯狂的石头》高清版居然这里就有，惊喜！',
+    '评论区氛围不错，大家聊电影都挺有深度的。',
+    '客服响应很及时，昨晚反馈的一个小问题今天早上就解决了。',
+    '希望动漫分区能再丰富一些，孩子每周都要看动画片。',
+    '《我和我的祖国》每一个故事都让人热泪盈眶，值得二刷三刷。',
+    '字幕准确率很高，英语渣也能放心看原声片了。',
+    '建议增加家庭共享会员，想给爸妈也开一个账号。',
+    '播放记录同步很快，手机上看的进度电脑上秒同步。',
+    '片库搜索很灵敏，拼音缩写都能找到想看的片子。',
+    '《长津湖》伍千里和伍万里的兄弟情太好哭了。',
+    '直播频道资源丰富，体育赛事一点都不卡，好评。',
+    '智能推荐真的越来越懂我，已经用它发现很多宝藏了。',
+    '首页改版后更清爽了，之前手机端有点拥挤。',
+    '4K画质专区内容还不多，期待更多的影片加入。',
+    '开灯弹幕和关灯弹幕切换的小功能很贴心。',
+    '记得小时候在电视上看1905电影网，现在手机上用，时代真的变了。',
+    '杜比音效加持下，在家看电影都有影院的感觉。',
+    '《热辣滚烫》的贾玲胖瘦对比让我震撼，这毅力太强了。',
+    '资讯板块的内容不错，能了解到电影背后的制作故事。',
+    '片尾彩蛋的解析没看懂，有没有大神开个帖子讲解一下？',
+    '买过一次单片租赁，价格不贵，画质很满意。',
+    '希望上线"多人观影"功能，远程和朋友一起同步看电影。',
+    '评论区居然还有导演翻牌，这个互动氛围太棒了。',
+    '《英雄本色》里周润发的墨镜造型简直封神了。',
+    '老片修复版的色彩调校得很舒服，没有失真感。',
+    '世界杯预选赛在直播频道看了一场，非常流畅。',
+    '智能倍速播放很好用，2倍速看电视剧也不失真。',
+    '移动端横屏播放时手势控制音量亮度很方便。',
+    '偶尔会缓存失败，希望优化一下离线下载的稳定性。',
+    '《流浪地球2》的太空电梯长镜头爽到极致，值得反复看。',
+    '订阅了片库更新提醒，每周都剧荒，终于知道怎么解决了。',
+    '希望增加一些幕后纪录片的版权，更喜欢看拍摄花絮。',
+    '整体体验很好，已经安利给身边的朋友了。'
+  ];
+  let list=[];
+  const now=Date.now();
+  for(let i=0;i<50;i++){
+    const t=new Date(now-Math.random()*30*24*3600*1000);
+    const timeStr=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')+' '+String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');
+    list.push({
+      nick:nicknames[i%nicknames.length],
+      tag:tags[Math.floor(Math.random()*tags.length)],
+      time:timeStr,
+      text:comments[i%comments.length],
+      like:Math.floor(Math.random()*1000),
+      reply:Math.floor(Math.random()*50)
+    });
+  }
+  list.sort((a,b)=>b.time.localeCompare(a.time));
+  list.forEach((item,i)=>{
+    const div=document.createElement('div');
+    div.className='comment-item';
+    const avataColors=['#e94560','#0f3460','#533483','#c0392b','#f39c12','#27a85f'];
+    div.innerHTML=''+
+      '<div class="comment-head">'+
+        '<div class="comment-avatar" style="background:linear-gradient(135deg,'+avataColors[i%avataColors.length]+',var(--accent))">'+item.nick.charAt(0)+'</div>'+
+        '<span class="comment-nick">'+item.nick+'</span>'+
+        '<span class="comment-time">'+item.time+'</span>'+
+      '</div>'+
+      '<div class="comment-tag"><i class="fas fa-tag"></i>'+item.tag+'</div>'+
+      '<p class="comment-text">'+item.text+'</p>'+
+      '<div class="comment-foot">'+
+        '<button class="reply-btn"><i class="fas fa-reply"></i> 回复</button>'+
+        '<span class="like-btn"><i class="fas fa-thumbs-up"></i> '+item.like+'</span>'+
+        '<span class="comment-count"><i class="fas fa-comment-dots"></i> '+item.reply+'</span>'+
+      '</div>';
+    scroll.appendChild(div);
+  });
+})();
+</script>
+</body>
+</html>
